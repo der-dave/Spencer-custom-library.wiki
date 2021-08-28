@@ -1,13 +1,7 @@
 My modified Spencer library allows you to bypass your custom server URL (and certificate) to use another (home) server for text to speech.
-All you have to do is to define two new variables of type const char* which sontain the URL and certificate (optional) and change the called function.
+All you have to do is to define two new variables of type const char* which contain the URL and certificate (optional) and change the caller function.
 
-You can find here an simple guide:
-First generate the desired code with CircuitBlocks. Copy all code and insert it to a new empty Arduino sketch.
+Please remember this will only work with uncompressed WAV audio. If your custom server sends compressed MP3 or a JSON response with base64 decoded audio this library will not work for your needs.
 
-In the head after
-`bool synthesizing = false;`
-add your two new variables of type `const char*`:
 
-`// text to speech (TTS) server address and certificate
-const char* ttsUrl = "http://192.168.1.35:5500/api/tts?voice=nanotts%3Ade-DE";    // custom address used for TTS
-const char* ttsCert = "false";                                                    // "" -> use default CircuitMess certificate; "false" -> dont use a certificate; "xx:xx:xx ..." -> use custom certificate`
+This library is tested with Rhasspy speech to intent and OpenTTS for text to speech generation. All tested with Raspbeery Pi 3.
